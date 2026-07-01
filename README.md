@@ -25,7 +25,7 @@ Stack listo para desplegar **LibreChat + NaN** en **Coolify**.
 
 ## Variables mínimas
 
-Genera secretos fuertes para:
+Coolify puede generarte automáticamente estos secretos:
 
 - `CREDS_KEY`
 - `CREDS_IV`
@@ -34,7 +34,9 @@ Genera secretos fuertes para:
 - `MEILI_MASTER_KEY`
 - `ADMIN_PANEL_SESSION_SECRET`
 
-## Comandos útiles para generar secretos
+Si los dejas vacíos, el compose usa las Magic Environment Variables de Coolify.
+
+## Si prefieres fijarlos manualmente
 
 ```bash
 openssl rand -hex 32

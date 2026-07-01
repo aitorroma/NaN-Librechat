@@ -6,6 +6,7 @@ Stack listo para desplegar **LibreChat + NaN** en **Coolify**.
 
 - LibreChat
 - Admin Panel
+- Nginx reverse proxy con un solo dominio
 - MongoDB
 - Meilisearch
 - PGVector + RAG API
@@ -16,10 +17,11 @@ Stack listo para desplegar **LibreChat + NaN** en **Coolify**.
 
 1. Crea una app nueva desde este repo.
 2. Elige **Docker Compose**.
-3. Añade las variables de `.env.example`.
-4. Pon tu dominio en `DOMAIN_CLIENT`.
-5. Añade tu `NAN_API_KEY`.
-6. Deploy.
+3. Expón solo el servicio `proxy`.
+4. Añade las variables de `.env.example`.
+5. Pon tu dominio en `DOMAIN_CLIENT`.
+6. Añade tu `NAN_API_KEY`.
+7. Deploy.
 
 ## Variables mínimas
 
@@ -39,6 +41,11 @@ openssl rand -hex 32
 openssl rand -hex 16
 ```
 
+## Rutas públicas
+
+- `/` → LibreChat
+- `/admin/` → Admin Panel
+
 ## Endpoint NaN
 
 La configuración está en `librechat.yaml`:
@@ -55,6 +62,7 @@ LibreChat las leerá dentro de `/app/skill`.
 ## Archivos clave
 
 - `docker-compose.yml` — stack para Coolify
+- `nginx/default.conf` — reverse proxy para `/` y `/admin/`
 - `.env.example` — variables a copiar en Coolify
 - `librechat.yaml` — config de LibreChat + endpoint NaN
 - `skill/README.md` — cómo meter tus skills

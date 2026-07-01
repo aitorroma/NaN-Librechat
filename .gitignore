@@ -1,0 +1,10 @@
+.env
+.env.local
+data-node/
+meili_data/
+meili_data_v1.35.1/
+uploads/
+images/
+logs/
+pgdata/
+.DS_Store

@@ -1,0 +1,51 @@
+version: 1.3.13
+
+cache: true
+
+interface:
+  customWelcome: 'Bienvenido a NaN LibreChat'
+  modelSelect: true
+  parameters: true
+  presets: true
+  prompts:
+    use: true
+    create: true
+    share: false
+    public: false
+  bookmarks: true
+  multiConvo: true
+  agents:
+    use: true
+    create: true
+    share: false
+    public: false
+  marketplace:
+    use: false
+
+registration:
+  socialLogins: []
+
+endpoints:
+  custom:
+    - name: 'NaN'
+      apiKey: '${NAN_API_KEY}'
+      baseURL: 'https://api.nan.builders/v1'
+      models:
+        default:
+          - 'deepseek-v4-flash'
+        fetch: true
+      titleConvo: true
+      titleModel: 'current_model'
+      summarize: false
+      modelDisplayLabel: 'NaN'
+
+modelSpecs:
+  list:
+    - name: 'deepseek-v4-flash'
+      label: 'DeepSeek V4 Flash'
+      description: 'Modelo rápido servido desde NaN'
+      group: 'NaN'
+      softDefault: true
+      preset:
+        endpoint: 'NaN'
+        model: 'deepseek-v4-flash'

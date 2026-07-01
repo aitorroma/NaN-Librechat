@@ -23,6 +23,9 @@ Stack listo para desplegar **LibreChat + NaN** en **Coolify**.
 6. Añade tu `NAN_API_KEY`.
 7. Deploy.
 
+> En Coolify, el servicio `proxy` **no debe publicar `80:80`** en el host.
+> El enrutado público lo hace el proxy de Coolify mediante el dominio asignado.
+
 ## Variables mínimas
 
 Coolify puede generarte automáticamente estos secretos:
